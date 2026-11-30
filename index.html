@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instituto Rebeka Jordão</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --roxo:#5a1b96; --magenta:#b82fa0; --turquesa:#14b8b0; --tinta:#2f1f4d; --suave:#6f6585;
+  --fundo:#f6f3fa; --card:#ffffff;
+  --titulo:'Montserrat','Segoe UI',Arial,sans-serif;
+  --texto:'DM Sans','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:var(--texto);color:var(--tinta);background:var(--fundo);position:relative;overflow-x:hidden}
+.ondas{position:fixed;left:0;right:0;bottom:0;height:34vh;max-height:300px;z-index:0;pointer-events:none}
+.ondas svg{width:100%;height:100%;display:block}
+.pagina{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 40px) 20px calc(env(safe-area-inset-bottom,0px) + 170px);display:flex;flex-direction:column;align-items:center}
+.logo{width:min(250px,64vw);height:auto;display:block}
+.logo-fallback{font-family:var(--titulo);font-weight:800;color:var(--roxo);font-size:22px;text-align:center;line-height:1.1}
+h1{font-family:var(--titulo);font-weight:700;font-size:21px;margin-top:20px;text-align:center;letter-spacing:-.01em}
+.bio{margin-top:6px;color:var(--suave);font-size:15px;text-align:center}
+.sociais{display:flex;gap:14px;margin:18px 0 26px;min-height:30px}
+.sociais a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 1px 6px rgba(60,20,100,.12)}
+.sociais img{width:20px;height:20px;object-fit:contain}
+.lista{width:100%;display:flex;flex-direction:column;gap:14px}
+.item{position:relative;display:flex;align-items:center;min-height:62px;padding:10px 52px;background:var(--card);color:var(--tinta);text-decoration:none;border-radius:16px;font-weight:500;font-size:16px;text-align:center;box-shadow:0 1px 4px rgba(60,20,100,.08);transition:transform .15s ease,box-shadow .15s ease}
+.item:hover{transform:scale(1.015);box-shadow:0 4px 14px rgba(60,20,100,.16)}
+.item:active{transform:scale(.99)}
+.item:focus-visible,.btn:focus-visible,.adm-link:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
+.item .ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:10px;object-fit:contain}
+.item .ico.vazio{display:none}
+.item .t{flex:1}
+.item .dots{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px;padding:8px}
+.item .dots i{width:4px;height:4px;border-radius:50%;background:#b6aec6;display:block}
+.secao{font-family:var(--titulo);font-weight:700;font-size:14px;color:var(--roxo);text-align:center;margin:14px 0 -2px}
+.rodape{margin-top:34px;text-align:center;font-size:13px;color:var(--suave)}
+.adm-link{display:inline-block;margin-top:10px;font-size:12px;color:#8d83a3;opacity:.7;background:none;border:0;cursor:pointer;font-family:inherit;padding:6px 10px}
+.adm-link:hover{opacity:1;text-decoration:underline}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(30,10,55,.55);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.folha{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom,0px) + 22px)}
+@media(min-width:700px){.modal{align-items:center}.folha{border-radius:22px}}
+.folha h2{font-family:var(--titulo);font-size:18px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--suave);margin:10px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #ddd6ea;border-radius:12px;background:#fff;color:var(--tinta)}
+input:focus,select:focus{outline:none;border-color:var(--magenta)}
+.btn{font:inherit;font-weight:600;font-size:15px;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--roxo);color:#fff}
+.btn.sec{background:#efe9f7;color:var(--roxo)}
+.btn.perigo{background:#fde8ee;color:#b3123f}
+.btn.peq{padding:8px 11px;font-size:13px}
+.linha{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.erro{color:#b3123f;font-size:14px;margin-top:10px;min-height:18px}
+.reg{border:1.5px solid #e6e0f0;border-radius:14px;padding:12px;margin-bottom:12px;background:#fcfbfe}
+.reg .cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+.reg .cab b{font-size:13px;color:var(--roxo)}
+.aviso{font-size:13px;background:#fff7e0;border-radius:12px;padding:10px 12px;margin:12px 0;color:#6b5200;line-height:1.45}
+.ok{color:#0b7a74;font-size:14px;margin-top:8px;min-height:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ondas" aria-hidden="true">
+  <svg viewBox="0 0 800 300" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a1b96"/><stop offset=".6" stop-color="#b82fa0"/><stop offset="1" stop-color="#d04bb0"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a35b8" stop-opacity=".0"/><stop offset=".5" stop-color="#8c3fc0" stop-opacity=".55"/><stop offset="1" stop-color="#14b8b0" stop-opacity=".9"/></linearGradient>
+      <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14b8b0" stop-opacity="0"/><stop offset=".55" stop-color="#14b8b0" stop-opacity=".85"/><stop offset="1" stop-color="#0e9f9a"/></linearGradient>
+    </defs>
+    <path d="M0 300 V230 C160 250 320 200 520 235 C650 258 740 215 800 170 V300 Z" fill="url(#g1)"/>
+    <path d="M200 300 C380 245 560 270 800 150 V300 Z" fill="url(#g2)"/>
+    <path d="M420 300 C600 265 700 230 800 90 V300 Z" fill="url(#g3)"/>
+  </svg>
+</div>
+
+<main class="pagina">
+  <img class="logo" id="logo" src="assets/logo.png" alt="Instituto Rebeka Jordão – Desenvolvimento Humano e Carreira">
+  <h1 id="titulo">Instituto Rebeka Jordão</h1>
+  <p class="bio" id="bio">Desenvolvimento Humano e Carreira</p>
+  <nav class="sociais" id="sociais" aria-label="Redes sociais"></nav>
+  <section class="lista" id="lista" aria-label="Links"></section>
+  <footer class="rodape">
+    <div>© <span id="ano"></span> Instituto Rebeka Jordão</div>
+    <button class="adm-link" id="abrirAdm" type="button">Acesso ADM</button>
+  </footer>
+</main>
+
+<!-- Login -->
+<div class="modal" id="mLogin" role="dialog" aria-modal="true" aria-labelledby="tLogin">
+  <div class="folha">
+    <h2 id="tLogin">Acesso ADM</h2>
+    <label for="lEmail">E-mail</label>
+    <input id="lEmail" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="lSenha">Senha</label>
+    <input id="lSenha" type="password" autocomplete="current-password">
+    <div class="erro" id="lErro" role="alert"></div>
+    <div class="linha">
+      <button class="btn" id="lEntrar" type="button">Entrar</button>
+      <button class="btn sec" data-fechar type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Painel -->
+<div class="modal" id="mPainel" role="dialog" aria-modal="true" aria-labelledby="tPainel">
+  <div class="folha">
+    <h2 id="tPainel">Editar links</h2>
+    <label for="pTitulo">Título da página</label><input id="pTitulo">
+    <label for="pBio">Texto abaixo do título</label><input id="pBio">
+    <div class="aviso">As alterações aparecem na hora neste aparelho. Para todo mundo ver, toque em <b>Baixar links.json</b> e envie o arquivo para a pasta <b>assets</b> do site (substituindo o antigo).</div>
+    <div id="pLista"></div>
+    <div class="linha">
+      <button class="btn sec" id="addLink" type="button">+ Link</button>
+      <button class="btn sec" id="addSecao" type="button">+ Seção (título)</button>
+      <button class="btn sec" id="addSocial" type="button">+ Rede social</button>
+    </div>
+    <div class="linha">
+      <button class="btn" id="salvar" type="button">Salvar</button>
+      <button class="btn sec" id="baixar" type="button">Baixar links.json</button>
+      <button class="btn sec" id="fecharP" type="button">Fechar</button>
+    </div>
+    <div class="linha"><button class="btn perigo peq" id="restaurar" type="button">Restaurar padrão</button></div>
+    <div class="ok" id="pOk" role="status"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Ícones: coloque em assets/NOME.png
+  var ICONES=['instagram','tiktok','youtube','whatsapp','facebook','linkedin','psicanalise','autoconhecimento','gestao','link'];
+  // Credenciais guardadas como hash SHA-256 (e-mail sem acento e minúsculo)
+  var H_EMAIL='603aff74e2cf0d69304658d4d06b961e32e4d0ee3539432863a22c6d0a62dc99';
+  var H_SENHA='1dc8264845583442ebe6e3111f23cd50674ed078f52e78aea5748ad539d8f05a';
+  var CHAVE='irj_links_v1';
+
+  var PADRAO={
+    titulo:'Instituto Rebeka Jordão',
+    bio:'Desenvolvimento Humano e Carreira',
+    sociais:[{url:'https://instagram.com/',icone:'instagram',titulo:'Instagram'}],
+    itens:[
+      {tipo:'link',titulo:'Atendimento psicanalítico',url:'https://',icone:'psicanalise'},
+      {tipo:'link',titulo:'Curso de autoconhecimento',url:'https://',icone:'autoconhecimento'},
+      {tipo:'link',titulo:'Curso de gestão e liderança',url:'https://',icone:'gestao'},
+      {tipo:'link',titulo:'Instagram',url:'https://instagram.com/',icone:'instagram'}
+    ]
+  };
+
+  var dados=null;
+  var $=function(id){return document.getElementById(id)};
+  function clone(o){return JSON.parse(JSON.stringify(o))}
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function urlSegura(u){u=(u||'').trim();if(!u)return '#';if(/^(https?:|mailto:|tel:)/i.test(u))return u;if(/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(u))return 'mailto:'+u;if(/^javascript:/i.test(u))return '#';return 'https://'+u}
+
+  // ---------- carregar dados ----------
+  function carregar(cb){
+    var local=null;
+    try{local=JSON.parse(localStorage.getItem(CHAVE))}catch(e){}
+    if(local&&local.itens){dados=local;return cb()}
+    fetch('assets/links.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){dados=j}).catch(function(){dados=clone(PADRAO)}).then(cb);
+  }
+
+  // ---------- página pública ----------
+  function render(){
+    $('titulo').textContent=dados.titulo||'';
+    $('bio').textContent=dados.bio||'';
+    document.title=dados.titulo||'Instituto Rebeka Jordão';
+    $('sociais').innerHTML=(dados.sociais||[]).map(function(s){
+      return '<a href="'+esc(urlSegura(s.url))+'" target="_blank" rel="noopener" aria-label="'+esc(s.titulo||s.icone)+'"><img src="assets/'+esc(s.icone)+'.png" alt="" onerror="this.parentNode.textContent=\''+esc((s.titulo||'•').charAt(0))+'\'"></a>';
+    }).join('');
+    $('lista').innerHTML=(dados.itens||[]).map(function(it){
+      if(it.tipo==='secao')return '<h2 class="secao">'+esc(it.titulo)+'</h2>';
+      return '<a class="item" href="'+esc(urlSegura(it.url))+'" target="_blank" rel="noopener">'+
+        '<img class="ico" src="assets/'+esc(it.icone||'link')+'.png" alt="" onerror="this.classList.add(\'vazio\')">'+
+        '<span class="t">'+esc(it.titulo)+'</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></a>';
+    }).join('');
+  }
+  $('logo').onerror=function(){var d=document.createElement('div');d.className='logo-fallback';d.textContent='INSTITUTO REBEKA JORDÃO';this.replaceWith(d)};
+  $('ano').textContent=new Date().getFullYear();
+
+  // ---------- login ----------
+  function sha(t){
+    if(!(window.crypto&&crypto.subtle))return Promise.resolve('');
+    return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){
+      return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')});
+  }
+  function semAcento(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+  function abrir(id){$(id).classList.add('on')}
+  function fechar(id){$(id).classList.remove('on')}
+  document.querySelectorAll('[data-fechar]').forEach(function(b){b.onclick=function(){fechar('mLogin')}});
+  $('abrirAdm').onclick=function(){$('lErro').textContent='';$('lSenha').value='';abrir('mLogin');setTimeout(function(){$('lEmail').focus()},50)};
+  function entrar(){
+    Promise.all([sha(semAcento($('lEmail').value)),sha($('lSenha').value)]).then(function(h){
+      if(h[0]===H_EMAIL&&h[1]===H_SENHA){fechar('mLogin');abrirPainel()}
+      else $('lErro').textContent='E-mail ou senha incorretos.';
+    });
+  }
+  $('lEntrar').onclick=entrar;
+  $('lSenha').addEventListener('keydown',function(e){if(e.key==='Enter')entrar()});
+
+  // ---------- painel ----------
+  var ed=null;
+  function opcoesIcone(sel){return ICONES.map(function(i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+i+'</option>'}).join('')}
+  function abrirPainel(){ed=clone(dados);$('pOk').textContent='';desenharPainel();abrir('mPainel')}
+  function desenharPainel(){
+    $('pTitulo').value=ed.titulo||'';$('pBio').value=ed.bio||'';
+    var h='';
+    ed.sociais.forEach(function(s,i){
+      h+='<div class="reg" data-g="s" data-i="'+i+'"><div class="cab"><b>Rede social</b><button class="btn perigo peq" data-a="del" type="button">Excluir</button></div>'+
+        '<label>Nome</label><input data-f="titulo" value="'+esc(s.titulo)+'"><label>Link</label><input data-f="url" value="'+esc(s.url)+'" inputmode="url" autocapitalize="none">'+
+        '<label>Ícone</label><select data-f="icone">'+opcoesIcone(s.icone)+'</select></div>';
+    });
+    ed.itens.forEach(function(it,i){
+      var sec=it.tipo==='secao';
+      h+='<div class="reg" data-g="i" data-i="'+i+'"><div class="cab"><b>'+(sec?'Seção (título)':'Link')+'</b><span>'+
+        '<button class="btn sec peq" data-a="up" type="button" aria-label="Subir">↑</button> <button class="btn sec peq" data-a="down" type="button" aria-label="Descer">↓</button> '+
+        '<button class="btn perigo peq" data-a="del" type="button">Excluir</button></span></div>'+
+        '<label>'+(sec?'Texto da seção':'Título do botão')+'</label><input data-f="titulo" value="'+esc(it.titulo)+'">'+
+        (sec?'':'<label>Link (site, Forms, WhatsApp…)</label><input data-f="url" value="'+esc(it.url)+'" inputmode="url" autocapitalize="none">'+
+        '<label>Ícone (assets/NOME.png)</label><select data-f="icone">'+opcoesIcone(it.icone)+'</select>')+'</div>';
+    });
+    $('pLista').innerHTML=h;
+  }
+  function lerCampos(){
+    ed.titulo=$('pTitulo').value;ed.bio=$('pBio').value;
+    document.querySelectorAll('#pLista .reg').forEach(function(r){
+      var arr=r.dataset.g==='s'?ed.sociais:ed.itens,o=arr[+r.dataset.i];
+      r.querySelectorAll('[data-f]').forEach(function(f){o[f.dataset.f]=f.value});
+    });
+  }
+  $('pLista').addEventListener('click',function(e){
+    var b=e.target.closest('[data-a]');if(!b)return;
+    lerCampos();
+    var r=b.closest('.reg'),arr=r.dataset.g==='s'?ed.sociais:ed.itens,i=+r.dataset.i,a=b.dataset.a;
+    if(a==='del'&&confirm('Excluir este item?'))arr.splice(i,1);
+    if(a==='up'&&i>0){var t=arr[i];arr[i]=arr[i-1];arr[i-1]=t}
+    if(a==='down'&&i<arr.length-1){var t2=arr[i];arr[i]=arr[i+1];arr[i+1]=t2}
+    desenharPainel();
+  });
+  $('addLink').onclick=function(){lerCampos();ed.itens.push({tipo:'link',titulo:'Novo link',url:'https://',icone:'link'});desenharPainel();$('pLista').lastElementChild.scrollIntoView({behavior:'smooth'})};
+  $('addSecao').onclick=function(){lerCampos();ed.itens.push({tipo:'secao',titulo:'Nova seção'});desenharPainel();$('pLista').lastElementChild.scrollIntoView({behavior:'smooth'})};
+  $('addSocial').onclick=function(){lerCampos();ed.sociais.push({titulo:'Rede',url:'https://',icone:'instagram'});desenharPainel()};
+  $('salvar').onclick=function(){
+    lerCampos();dados=clone(ed);
+    try{localStorage.setItem(CHAVE,JSON.stringify(dados));$('pOk').textContent='Salvo neste aparelho. Para publicar para todos, baixe o links.json.'}
+    catch(e){$('pOk').textContent='Não foi possível salvar neste navegador. Baixe o links.json.'}
+    render();
+  };
+  $('baixar').onclick=function(){
+    lerCampos();
+    var blob=new Blob([JSON.stringify(ed,null,2)],{type:'application/json'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='links.json';document.body.appendChild(a);a.click();a.remove();
+    $('pOk').textContent='links.json baixado. Envie para a pasta assets do site.';
+  };
+  $('restaurar').onclick=function(){
+    if(!confirm('Voltar aos links padrão?'))return;
+    try{localStorage.removeItem(CHAVE)}catch(e){}
+    ed=clone(PADRAO);dados=clone(PADRAO);desenharPainel();render();
+  };
+  $('fecharP').onclick=function(){fechar('mPainel')};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){fechar('mLogin');fechar('mPainel')}});
+
+  carregar(render);
+})();
+</script>
+</body>
+</html>
